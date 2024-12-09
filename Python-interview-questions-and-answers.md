@@ -104,7 +104,7 @@ my_singleton.foo()
 
 
 #  Python里的拷贝
-
+https://www.runoob.com/w3cnote/python-understanding-dict-copy-shallow-or-deep.html
 import copy
 a = [1, 2, 3, 4, ['a', 'b']]  #原始对象
 
