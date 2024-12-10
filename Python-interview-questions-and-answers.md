@@ -1,14 +1,45 @@
-# 迭代器和生成器
+# 1. 直接赋值，浅拷贝和深度拷贝
+直接赋值：其实就是对象的引用
+浅拷贝：拷贝父对象，不会拷贝对象的内部的子对象，新的实例拥有独立的父对象，但是子对象和之前的实例是同一个
+深拷贝：完全拷贝了父对象及其子对象，新的实例拥有独立的父对象和子对象
 
-# 字符串格式化:%和.format
+例如：
 
-print 'a = {0}, b = {1}, c = {2}'.format(a,b,c)
+`#!/usr/bin/python`
+`# -*-coding:utf-8 -*-`
+ 
+`import copy`
+`a = [1, 2, 3, 4, ['a', 'b']] #原始对象`
+ 
+`b = a                       #赋值，传对象的引用`
+`c = copy.copy(a)            #对象拷贝，浅拷贝`
+`d = copy.deepcopy(a)        #对象拷贝，深拷贝`
+ 
+`a.append(5)                 #修改对象a`
+`a[4].append('c')            #修改对象a中的['a', 'b']数组对象`
+ 
+`print( 'a = ', a )`
+`print( 'b = ', b )`
+`print( 'c = ', c )`
+`print( 'd = ', d )`
 
-# *args and **kwargs
+运行结果：
+
+('a = ', [1, 2, 3, 4, ['a', 'b', 'c'], 5])
+('b = ', [1, 2, 3, 4, ['a', 'b', 'c'], 5])
+('c = ', [1, 2, 3, 4, ['a', 'b', 'c']])
+('d = ', [1, 2, 3, 4, ['a', 'b']])
+
+
+# 2. 字符串格式化:%和.format
+print("网站名：{name}, 地址 {url}".format(name="菜鸟教程", url="www.runoob.com"))
+print'a = {0}, b = {1}, c = {2}'.format(a,b,c)
+name='zhang'
+print(f'my name is {zhang}')
+
+# 3. *args and **kwargs
 用*args和**kwargs只是为了方便并没有强制使用它们.
-
 当你不确定你的函数里将要传递多少参数时你可以用*args.例如,它可以传递任意数量的参数:
-
 >>> def print_everything(*args):
         for count, thing in enumerate(args):
 ...         print '{0}. {1}'.format(count, thing)
@@ -41,13 +72,13 @@ def table_things(titlestring, **kwargs)
 
 a = aardvark, b = baboon, c = cat
 
-# 单例模式
+# 4. 单例模式
 
 ​ 单例模式是一种常用的软件设计模式。在它的核心结构中只包含一个被称为单例类的特殊类。通过单例模式可以保证系统中一个类只有一个实例而且该实例易于外界访问，从而方便对实例个数的控制并节约系统资源。如果希望在系统中某个类的对象只能存在一个，单例模式是最好的解决方案。
 
 __new__()在__init__()之前被调用，用于生成实例对象。利用这个方法和类的属性的特点可以实现设计模式的单例模式。单例模式是指创建唯一对象，单例模式设计的类只能实例 这个绝对常考啊.绝对要记住1~2个方法,当时面试官是让手写的.
 
-使用__new__方法
+4.1 使用__new__方法
 class Singleton(object):
     def __new__(cls, *args, **kw):
         if not hasattr(cls, '_instance'):
@@ -58,7 +89,7 @@ class Singleton(object):
 class MyClass(Singleton):
     a = 1
 
-共享属性
+4.2 共享属性
 创建实例时把所有实例的__dict__指向同一个字典,这样它们具有相同的属性和方法.
 
 class Borg(object):
@@ -71,8 +102,7 @@ class Borg(object):
 class MyClass2(Borg):
     a = 1
 
-装饰器版本
-
+4.3 装饰器版本
 def singleton(cls):
     instances = {}
     def getinstance(*args, **kw):
@@ -85,7 +115,7 @@ def singleton(cls):
 class MyClass:
   ...
 
-import方法
+4.4 import方法
 作为python的模块是天然的单例模式
 # mysingleton.py
 class My_Singleton(object):
@@ -99,31 +129,8 @@ from mysingleton import my_singleton
 
 my_singleton.foo()
 
-# Python中的作用域
+# 5. Python中的作用域
 本地作用域（Local）→当前作用域被嵌入的本地作用域（Enclosing locals）→全局/模块作用域（Global）→内置作用域（Built-in）
 
 
-#  Python里的拷贝
-https://www.runoob.com/w3cnote/python-understanding-dict-copy-shallow-or-deep.html
-import copy
-a = [1, 2, 3, 4, ['a', 'b']]  #原始对象
 
-b = a  #赋值，传对象的引用
-c = copy.copy(a)  #对象拷贝，浅拷贝
-d = copy.deepcopy(a)  #对象拷贝，深拷贝
-
-a.append(5)  #修改对象a
-a[4].append('c')  #修改对象a中的['a', 'b']数组对象
-
-print 'a = ', a
-print 'b = ', b
-print 'c = ', c
-print 'd = ', d
-
-输出结果：
-a =  [1, 2, 3, 4, ['a', 'b', 'c'], 5]
-b =  [1, 2, 3, 4, ['a', 'b', 'c'], 5]
-c =  [1, 2, 3, 4, ['a', 'b', 'c']]
-d =  [1, 2, 3, 4, ['a', 'b']]
-
-What functionality does the [yield]( keyword in Python provide
