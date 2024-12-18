@@ -19,7 +19,7 @@ What are the key components of a bug report?
 * Begin exploring Selenium IDE for basic automation tasks.
 
 # Month 2: Intermediate Concepts and Problem-Solving
-Week 1: Coding Basics
+## Week 1: Coding Basics
 * Learn or brush up on a programming language (preferably Python, Java, or JavaScript).
 * Practice basic coding concepts: loops, conditionals, arrays, strings, and functions.
 * Solve 10-15 beginner-level problems on platforms like LeetCode or HackerRank.
@@ -36,7 +36,7 @@ Week 1: Coding Basics
 * Understand the basics of system design (e.g., how testing fits into system architecture).
 * Learn about performance testing and basic metrics (e.g., response time, throughput).
 
-## Month 3: Advanced Concepts and Mock Interviews
+# Month 3: Advanced Concepts and Mock Interviews
 ## Week 1: Advanced Testing Techniques
 * Study performance testing with tools like JMeter or LoadRunner.
 * Learn about security testing basics (e.g., OWASP Top 10 vulnerabilities).
