@@ -4,6 +4,8 @@ installment command
 
 <img width="567" alt="image" src="https://github.com/user-attachments/assets/e553b4cd-0865-44c7-bef2-be52ae45d932" />
 install successfully
+test cases path:
+/Users/ruixiazhang
 
 running the example: npx playwright test
 
